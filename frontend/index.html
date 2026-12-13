@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgroGuard — Plant Care & Disease Information System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand">
+        <span class="brand-icon" aria-hidden="true">🌿</span>
+        <span class="brand-text">Agro<strong>Guard</strong></span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#library" class="nav-link">Disease Library</a>
+        <a href="#care-guide" class="nav-link">Plant Care</a>
+        <a href="#prevention" class="nav-link">Prevention Tips</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="api-badge" id="apiStatusBadge" title="Data Source Status">Loading...</span>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="badge">Full-Stack Agronomy &amp; Crop Health Portal</span>
+        <h1>Protect Your Crops with Accurate Plant Disease Diagnostics</h1>
+        <p class="hero-subtitle">
+          Identify plant diseases early, inspect visual and biological symptoms, and apply proven prevention strategies across vegetables, cereals, and fruits.
+        </p>
+        <div class="hero-cta">
+          <a href="#library" class="btn btn-primary">Search Disease Library</a>
+          <a href="#care-guide" class="btn btn-outline">Seasonal Care Guide</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong id="totalDiseasesCount">12</strong>
+            <span>Documented Pathogens</span>
+          </div>
+          <div class="stat-item">
+            <strong>3</strong>
+            <span>Major Crop Categories</span>
+          </div>
+          <div class="stat-item">
+            <strong>100%</strong>
+            <span>Field-Verified Protocols</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card-wrapper">
+        <div class="hero-diagnostic-card">
+          <div class="card-top-bar">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="card-label">Quick Symptom Triage</span>
+          </div>
+          <div class="triage-list">
+            <div class="triage-item">
+              <div class="triage-icon">🍅</div>
+              <div>
+                <h4>Solanaceous &amp; Leafy Vegetables</h4>
+                <p>Early blight, late blight, downy mildew &amp; bacterial spot monitoring.</p>
+              </div>
+            </div>
+            <div class="triage-item">
+              <div class="triage-icon">🌾</div>
+              <div>
+                <h4>Staple Cereal Grains</h4>
+                <p>Rice blast, wheat leaf rust, and maize northern leaf blight guidance.</p>
+              </div>
+            </div>
+            <div class="triage-item">
+              <div class="triage-icon">🍎</div>
+              <div>
+                <h4>Orchard &amp; Berry Fruits</h4>
+                <p>Apple scab, citrus canker, powdery mildew &amp; anthracnose control.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Disease Information Library -->
+  <section class="library-section" id="library">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Interactive Reference</span>
+          <h2>Plant Disease Information Library</h2>
+          <p>Search by disease name, pathogen, or host crop, and filter by crop classification.</p>
+        </div>
+      </div>
+
+      <!-- Search & Filter Toolbar -->
+      <div class="toolbar">
+        <div class="search-box">
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by disease name or crop (e.g., Late Blight, Tomato, Rice, Apple)..."
+            aria-label="Search diseases by name or crop"
+          />
+          <button type="button" id="clearSearchBtn" class="clear-btn hidden" aria-label="Clear search">&times;</button>
+        </div>
+
+        <div class="filter-group" role="tablist" aria-label="Crop category filter">
+          <button class="filter-btn active" data-category="All" role="tab" aria-selected="true">All Crops</button>
+          <button class="filter-btn" data-category="Vegetables" role="tab" aria-selected="false">🥦 Vegetables</button>
+          <button class="filter-btn" data-category="Cereals" role="tab" aria-selected="false">🌾 Cereals</button>
+          <button class="filter-btn" data-category="Fruits" role="tab" aria-selected="false">🍎 Fruits</button>
+        </div>
+      </div>
+
+      <div class="results-meta">
+        <p id="resultsCounter">Showing 12 diseases</p>
+        <div class="severity-legend">
+          <span>Risk Level:</span>
+          <span class="legend-pill high">High</span>
+          <span class="legend-pill moderate">Moderate</span>
+          <span class="legend-pill low">Low</span>
+        </div>
+      </div>
+
+      <!-- Disease Cards Grid -->
+      <div class="disease-grid" id="diseaseGrid"></div>
+
+      <!-- Empty State -->
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-icon">🔍</div>
+        <h3>No matching plant diseases found</h3>
+        <p>Try adjusting your search keywords or switching back to "All Crops".</p>
+        <button class="btn btn-primary" id="resetFiltersBtn">Reset Search &amp; Filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plant Care Best Practices -->
+  <section class="care-section" id="care-guide">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-tag">Proactive Cultivation</span>
+        <h2>Essential Plant Care Pillars</h2>
+        <p>Healthy crops resist infection naturally. Follow these foundational agronomic practices.</p>
+      </div>
+
+      <div class="care-grid">
+        <article class="care-card">
+          <div class="care-step">01</div>
+          <h3>Precision Irrigation</h3>
+          <p>Water early in the morning at the root zone using drip irrigation. Avoid overhead watering late in the day to prevent prolonged leaf wetness that fuels fungal spores.</p>
+        </article>
+        <article class="care-card">
+          <div class="care-step">02</div>
+          <h3>Balanced Soil Nutrition</h3>
+          <p>Conduct periodic soil testing. Excess nitrogen produces lush, tender foliage vulnerable to sap-sucking pests and rusts, while adequate potassium strengthens cell walls.</p>
+        </article>
+        <article class="care-card">
+          <div class="care-step">03</div>
+          <h3>Canopy Airflow &amp; Spacing</h3>
+          <p>Maintain recommended row spacing and prune dense lower leaves. Good air circulation lowers microclimate humidity and speeds up dew evaporation.</p>
+        </article>
+        <article class="care-card">
+          <div class="care-step">04</div>
+          <h3>Crop Rotation &amp; Sanitation</h3>
+          <p>Rotate non-host crop families on a 3-year cycle and remove infected crop debris promptly after harvest to break soil-borne pathogen lifecycles.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Integrated Prevention Checklist -->
+  <section class="prevention-section" id="prevention">
+    <div class="container prevention-box">
+      <div class="prevention-text">
+        <span class="section-tag">Integrated Pest &amp; Disease Management</span>
+        <h2>4-Step Field Prevention Protocol</h2>
+        <p>Minimize yield losses and reduce chemical dependency with a structured prevention workflow.</p>
+        <ul class="checklist">
+          <li><strong>Certified Disease-Free Seeds:</strong> Always source treated, pathogen-indexed seeds or resistant cultivars.</li>
+          <li><strong>Weekly Scouting:</strong> Inspect undersides of lower leaves every 5–7 days for early lesions or discoloration.</li>
+          <li><strong>Tool Sterilization:</strong> Sanitize pruning shears with 70% isopropyl alcohol or 10% bleach solution between plants.</li>
+          <li><strong>Targeted Bio-Controls:</strong> Apply <em>Trichoderma viride</em>, neem oil, or copper-based bactericides preventatively when weather favors outbreaks.</li>
+        </ul>
+      </div>
+      <div class="prevention-callout">
+        <h3>Need Field Diagnosis?</h3>
+        <p>Click <strong>"View Symptoms &amp; Prevention"</strong> on any disease card in the library to inspect full diagnostic indicators, lifecycle triggers, and step-by-step treatment options.</p>
+        <a href="#library" class="btn btn-primary">Browse All Conditions</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#home" class="brand footer-brand">
+          <span class="brand-icon">🌿</span>
+          <span class="brand-text">Agro<strong>Guard</strong></span>
+        </a>
+        <p class="footer-desc">
+          Modern plant-care and agricultural disease reference platform designed for growers, students, and agronomists.
+        </p>
+      </div>
+      <div>
+        <h4>Categories</h4>
+        <ul class="footer-links">
+          <li><a href="#library" data-footer-filter="Vegetables">Vegetable Diseases</a></li>
+          <li><a href="#library" data-footer-filter="Cereals">Cereal Grain Diseases</a></li>
+          <li><a href="#library" data-footer-filter="Fruits">Fruit &amp; Orchard Diseases</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#care-guide">Plant Care Guide</a></li>
+          <li><a href="#prevention">Prevention Protocol</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 AgroGuard Plant Care &amp; Disease Library. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Disease Detail Modal -->
+  <div class="modal-backdrop hidden" id="diseaseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div class="modal-badges" id="modalBadges"></div>
+          <h2 id="modalTitle">Disease Name</h2>
+          <p class="modal-pathogen" id="modalPathogen">Causal Organism</p>
+        </div>
+        <button class="modal-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-overview" id="modalOverview"></div>
+
+        <div class="modal-columns">
+          <div class="detail-panel symptoms-panel">
+            <h3>🩺 Key Symptoms</h3>
+            <ul id="modalSymptoms"></ul>
+          </div>
+          <div class="detail-panel prevention-panel">
+            <h3>🛡️ Prevention &amp; Management</h3>
+            <ul id="modalPrevention"></ul>
+          </div>
+        </div>
+
+        <div class="modal-conditions">
+          <strong>Favorable Conditions:</strong> <span id="modalConditions"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
